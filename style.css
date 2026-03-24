@@ -1,0 +1,616 @@
+:root {
+  --glass: rgba(180, 180, 180, 0.12);
+  --glass-strong: rgba(145, 145, 145, 0.18);
+  --panel-strong: rgba(18, 18, 18, 0.92);
+  --line: rgba(255, 255, 255, 0.16);
+  --text: #f8f4ec;
+  --muted: rgba(248, 244, 236, 0.8);
+  --accent: #dbb982;
+  --accent-strong: #f3d29f;
+  --shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  font-family: "Libre Bodoni", serif;
+  background:
+    linear-gradient(rgba(3, 8, 18, 0.62), rgba(3, 8, 18, 0.8)),
+    url("images/POE BG.jpeg") center / cover fixed no-repeat;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+}
+
+.page-shell {
+  min-height: 100vh;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.2rem clamp(1.2rem, 3vw, 2.5rem);
+  background: linear-gradient(180deg, rgba(6, 14, 27, 0.82), rgba(6, 14, 27, 0.25));
+}
+
+.brand {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.brand-mark,
+.hero-title,
+.page-intro h1,
+.feature-card h2,
+.timeline-item h3 {
+  font-family: "Cinzel", serif;
+}
+
+.brand-mark {
+  font-size: 1.25rem;
+  letter-spacing: 0.22rem;
+}
+
+.brand-subtext {
+  color: var(--muted);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1rem;
+  letter-spacing: 0.08rem;
+}
+
+.menu-button {
+  position: relative;
+  z-index: 35;
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.35rem;
+  width: 3rem;
+  height: 3rem;
+  padding: 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+}
+
+.menu-button span {
+  display: block;
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  background: white;
+  transition: all 0.3s ease;
+}
+
+.menu-button.is-open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu-button.is-open span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-button.is-open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.side-menu {
+  position: fixed;
+  inset: 0 0 0 auto;
+  z-index: 34;
+
+  width: min(22rem, 86vw);
+  padding: 7rem 2rem 2rem;
+
+  background: rgba(20, 20, 20, 0.35); /* GLASS */
+  backdrop-filter: blur(18px);        /* MAGIC */
+  -webkit-backdrop-filter: blur(18px);
+
+  border-left: 1px solid rgba(255,255,255,0.2);
+
+  transform: translateX(105%);
+  transition: transform 0.4s ease;
+}
+
+.side-menu.open {
+  transform: translateX(0);
+}
+
+.side-menu-nav {
+  display: grid;
+  gap: 1rem;
+}
+
+.side-menu-nav a {
+  padding: 1rem 1.1rem;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.04);
+  font-family: "DM Serif Display", serif;
+  font-size: 1.6rem;
+}
+
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 33;
+  background: rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.menu-overlay.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+main {
+  padding: 2rem clamp(1.2rem, 4vw, 3rem) 4rem;
+}
+
+.hero-section,
+.section-panel,
+.page-intro,
+.feature-card,
+.portrait-card,
+.quote-card,
+.assignment-sidebar,
+.assignment-center,
+.sources-sidebar,
+.content-card,
+.reference-card,
+.glass-card,
+.profile-card {
+  border: 1px solid var(--line);
+  background: var(--glass);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(14px);
+}
+
+.hero-section {
+  padding: clamp(2.5rem, 8vw, 6rem);
+  border-radius: 2rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.hero-home {
+  min-height: 72vh;
+  align-items: center;
+  justify-items: center;
+  text-align: center;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.82rem;
+  letter-spacing: 0.22rem;
+  text-transform: uppercase;
+}
+
+.hero-title {
+  margin: 0;
+  font-size: clamp(4rem, 12vw, 7.5rem);
+  line-height: 1.05;
+  letter-spacing: 0.7rem;
+
+  text-shadow: 0 25px 60px rgba(0,0,0,0.9);
+
+  opacity: 0;
+  animation: titleReveal 2s ease forwards;
+}
+
+.hero-copy,
+.page-intro p,
+.feature-card p,
+.timeline-item p,
+.quote-caption {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.hero-subtitle {
+  margin: 0;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(1.6rem, 4vw, 2.5rem);
+  letter-spacing: 0.18rem;
+  text-transform: lowercase;
+  opacity: 0;
+  animation: slideUpFade 1.5s ease 1s forwards;
+}
+
+.hero-copy {
+  max-width: 44rem;
+}
+
+.hero-actions,
+.faculty-points,
+.member-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.button-primary,
+.button-secondary,
+.info-chip,
+.member-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.85rem 1.35rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+}
+
+.button-primary {
+  background: linear-gradient(135deg, #cda46d, #f1d29f);
+  color: #18130e;
+  font-weight: 700;
+}
+
+.button-secondary,
+.info-chip,
+.member-links a {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.4rem;
+  margin-top: 1.6rem;
+}
+
+.feature-card,
+.section-panel,
+.page-intro,
+.portrait-card,
+.quote-card,
+.assignment-sidebar,
+.sources-sidebar,
+.content-card,
+.reference-card,
+.glass-card {
+  border-radius: 1.5rem;
+  padding: 1.5rem;
+}
+
+.intro-card {
+  max-width: 880px;
+  margin: 0 auto;
+  background: var(--glass-strong);
+}
+
+.description {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.9;
+  text-align: center;
+}
+
+.home-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.nav-card {
+  display: grid;
+  gap: 0.6rem;
+  min-height: 170px;
+  align-content: center;
+  text-align: center;
+  background: rgba(160, 160, 160, 0.1);
+  transition: transform 0.35s ease, background 0.35s ease;
+}
+
+.nav-card:hover {
+  transform: translateY(-6px);
+  background: rgba(180, 180, 180, 0.16);
+}
+
+.nav-card-title {
+  font-family: "DM Serif Display", serif;
+  font-size: 1.7rem;
+}
+
+.nav-card-text {
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+.section-panel {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.6rem;
+}
+
+.timeline {
+  display: grid;
+  gap: 1rem;
+}
+
+.timeline-item {
+  padding-left: 1rem;
+  border-left: 2px solid var(--accent);
+}
+
+.page-main {
+  display: grid;
+  gap: 2rem;
+}
+
+.page-intro h1 {
+  margin: 0.4rem 0 0.8rem;
+  font-size: clamp(2.1rem, 5vw, 3.5rem);
+}
+
+.faculty-showcase {
+  display: grid;
+  grid-template-columns: minmax(260px, 360px) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.portrait-slide-in {
+  animation: slidePortrait 1s ease forwards;
+}
+
+.portrait-ring {
+  width: min(100%, 280px);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  padding: 12px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(255, 223, 174, 0.9), rgba(169, 127, 76, 0.2));
+  animation: framePulse 4s ease-in-out infinite;
+}
+
+.portrait-frame {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid rgba(255, 255, 255, 0.5);
+}
+
+.placeholder-portrait {
+  display: grid;
+  place-items: center;
+  padding: 1.2rem;
+  text-align: center;
+  color: var(--muted);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03));
+}
+
+.quote-text {
+  margin: 0 0 1rem;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(1.8rem, 3.4vw, 2.8rem);
+  line-height: 1.2;
+}
+
+.assignment-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr) minmax(220px, 280px);
+  gap: 1.2rem;
+  align-items: start;
+}
+
+.assignment-sidebar,
+.sources-sidebar {
+  position: sticky;
+  top: 6.8rem;
+}
+
+.assignment-center {
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+
+.profile-grid,
+.reference-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.2rem;
+}
+
+.profile-card {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1.4rem;
+  border-radius: 1.4rem;
+}
+
+.profile-number {
+  color: var(--accent);
+  font-size: 0.82rem;
+  letter-spacing: 0.22rem;
+}
+
+.profile-name {
+  font-family: "Cinzel", serif;
+  font-size: 1.2rem;
+}
+
+.profile-meta {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.assignment-link {
+  display: block;
+  margin-top: 0.8rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  font-family: "DM Serif Display", serif;
+}
+
+.assignment-link.is-active {
+  border-color: rgba(244, 225, 193, 0.26);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+@keyframes slidePortrait {
+  from {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes framePulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.02);
+  }
+}
+
+@media (max-width: 960px) {
+  .assignment-layout,
+  .faculty-showcase {
+    grid-template-columns: 1fr;
+  }
+
+  .assignment-sidebar,
+  .sources-sidebar {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  main {
+    padding: 1rem 1rem 3rem;
+  }
+}
+
+@keyframes slideUpFade {
+  0% {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate {
+  opacity: 0;
+  animation: slideUpFade 1s ease forwards;
+}
+
+@keyframes titleReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(-60px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes backgroundZoom {
+  0% {
+    background-size: 100%;
+  }
+  100% {
+    background-size: 110%;
+  }
+}
+
+body {
+  animation: backgroundZoom 25s ease-in-out infinite alternate;
+}
+
+.menu-overlay {
+  backdrop-filter: blur(6px);
+}
+
+.research-block {
+  position: relative;
+}
+
+.source-panel {
+  position: absolute;
+  top: 0;
+  right: -320px;
+
+  width: 300px;
+  padding: 20px;
+
+  background: rgba(0,0,0,0.8);
+  color: white;
+
+  border-radius: 10px;
+
+  opacity: 0;
+  transform: translateX(40px);
+
+  transition: all 0.4s ease;
+  z-index: 10;
+}
+
+.research-block:hover .source-panel {
+  opacity: 1;
+  transform: translateX(0);
+}
+.sources-sidebar {
+  position: relative;
+  z-index: 1;
+}
+.sources-sidebar::before,
+.sources-sidebar::after {
+  pointer-events: none;
+  z-index: 0;
+}
+
+.assignment-layout::before,
+.assignment-layout::after {
+  pointer-events: none;
+  z-index: 0;
+}
