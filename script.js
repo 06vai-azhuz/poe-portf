@@ -27,18 +27,67 @@ if (menuButton && sideMenu && menuOverlay) {
 }
 
 const assignmentLinks = document.querySelectorAll(".assignment-link");
-const sourcePreview = document.querySelector("#source-preview");
+const sourcePreview = document.getElementById("source-preview");
+
+const parseSources = (rawSources) => {
+  if (!rawSources) {
+    return null;
+  }
+
+  try {
+    const parsed = JSON.parse(rawSources);
+    if (Array.isArray(parsed)) {
+      return parsed.filter((source) => source && (source.name || source.text));
+    }
+  } catch {
+    const matches = [...rawSources.matchAll(/([^,\n]+?)\s*[–-]\s*(https?:\/\/[^\s,]+)/g)];
+    if (matches.length) {
+      return matches.map((match) => ({
+        name: match[1].trim(),
+        link: match[2].trim(),
+      }));
+    }
+  }
+
+  return null;
+};
+
+const renderSources = (rawSources) => {
+  if (!sourcePreview || !rawSources) {
+    return;
+  }
+
+  const parsedSources = parseSources(rawSources);
+  sourcePreview.innerHTML = "";
+
+  if (parsedSources && parsedSources.length) {
+    parsedSources.forEach((source) => {
+      const item = source.link ? document.createElement("a") : document.createElement("div");
+      item.className = "source-item";
+      item.textContent = source.name || source.text;
+
+      if (source.link) {
+        item.href = source.link;
+        item.target = "_blank";
+        item.rel = "noopener noreferrer";
+      }
+
+      sourcePreview.appendChild(item);
+    });
+    return;
+  }
+
+  sourcePreview.textContent = rawSources;
+};
 
 if (assignmentLinks.length && sourcePreview) {
   assignmentLinks.forEach((link) => {
     const showSources = () => {
-      const sources = link.dataset.sources;
-      if (sources) {
-        sourcePreview.textContent = sources;
-      }
+      renderSources(link.dataset.sources);
     };
 
     link.addEventListener("mouseenter", showSources);
     link.addEventListener("focus", showSources);
+    link.addEventListener("click", showSources);
   });
 }
