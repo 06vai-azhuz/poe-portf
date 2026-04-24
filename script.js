@@ -91,3 +91,4 @@ if (assignmentLinks.length && sourcePreview) {
     link.addEventListener("click", showSources);
   });
 }
+
