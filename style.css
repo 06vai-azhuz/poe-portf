@@ -424,7 +424,7 @@ main {
 .assignment-layout {
   display: grid;
   grid-template-columns: minmax(220px, 280px) minmax(0, 1fr) minmax(220px, 280px);
-  gap: 1.2rem;
+  gap: 1.5rem;
   align-items: start;
 }
 
@@ -439,6 +439,7 @@ main {
   background: transparent;
   box-shadow: none;
   padding: 0;
+  min-width: 0;
 }
 
 .profile-grid,
@@ -508,6 +509,31 @@ main {
 .assignment-link.is-active {
   border-color: rgba(244, 225, 193, 0.26);
   background: rgba(255, 255, 255, 0.08);
+}
+
+.content-card {
+  min-width: 0;
+}
+
+.content-card img,
+.content-card iframe {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 1rem 0 1.25rem;
+  border-radius: 1rem;
+}
+
+.sources-sidebar {
+  display: grid;
+  gap: 0.9rem;
+  align-self: start;
+  background: rgba(20, 20, 20, 0.5);
+}
+
+.sources-sidebar h2 {
+  margin: 0;
+  font-size: 1.25rem;
 }
 
 @keyframes slidePortrait {
@@ -641,6 +667,21 @@ body {
 #source-preview a,
 #source-preview .source-item {
   display: block;
+  padding: 0.85rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  line-height: 1.55;
+}
+
+#source-preview a {
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+#source-preview a:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(244, 225, 193, 0.2);
+  transform: translateY(-2px);
 }
 
 .assignment-layout::before,
